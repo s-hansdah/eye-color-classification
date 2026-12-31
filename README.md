@@ -1,10 +1,6 @@
-# Eye Image Classification Using Transfer Learning and Ensemble Learning
+# Eye Color Classifier Using Transfer Learning and Ensemble Learning
 
-A project exploring eye-image classification with transfer learning. It trains and compares MobileNetV3-Small, ResNet18, and EfficientNet-B0, then combines their predictions using soft voting.
-
-## Important limitation
-
-Grayscale images do not reliably preserve original hue or color information. This project can evaluate statistical associations between image appearance and supplied labels, but cannot reliably establish a person's true eye color. Treat predictions as experimental model outputs, not biological measurements.
+A project exploring eye color classification with transfer learning. It trains and compares MobileNetV3-Small, ResNet18, and EfficientNet-B0, then combines their predictions using soft voting.
 
 ## Dataset setup
 
@@ -20,7 +16,7 @@ data/
 └── hazel/
 ```
 
-Alternatively, provide `data/labels.csv` with `image` and `label` columns:
+Alternatively, create `data/labels.csv` with `image` and `label` columns:
 
 ```csv
 image,label
@@ -33,9 +29,9 @@ Use independently verified labels. Remove duplicate images. If multiple images b
 
 ## Installation
 
-Run in PowerShell from the project directory:
+Run in terminal/bash from the project directory:
 
-```powershell
+```bash
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -47,7 +43,7 @@ The first training run may need internet access to download pretrained torchvisi
 
 Train each transfer-learning model individually:
 
-```powershell
+```bash
 python train.py --image-dir data --model mobilenet_v3_small --epochs 20
 python train.py --image-dir data --model resnet18 --epochs 20
 python train.py --image-dir data --model efficientnet_b0 --epochs 20
@@ -55,7 +51,7 @@ python train.py --image-dir data --model efficientnet_b0 --epochs 20
 
 To use a labels CSV:
 
-```powershell
+```bash
 python train.py --image-dir data --labels data\labels.csv --model resnet18 --epochs 10
 ```
 
@@ -65,13 +61,13 @@ Check `train.py` for the checkpoint output location and filename.
 
 After training the individual models, run:
 
-```powershell
+```bash
 python model_comparison.py --image-dir data --model-dir models --output-dir results
 ```
 
 For a labels CSV:
 
-```powershell
+```bash
 python model_comparison.py --image-dir data --labels data\labels.csv --model-dir models --output-dir results
 ```
 
@@ -88,25 +84,25 @@ The three individual checkpoints must exist in `models/` before comparison can r
 
 Predict with an individual checkpoint:
 
-```powershell
+```bash
 python predict.py --image "path\to\eye.bmp" --checkpoint "models\best_resnet18.pt"
 ```
 
 Predict with the saved ensemble:
 
-```powershell
-python predict.py --image "path\to\eye.bmp" --checkpoint "models\combined_ensemble.pt"
+```bash
+python predict.py --image "path\to\eye.jpg" --checkpoint "models\combined_ensemble.pt"
 ```
 
 Alternatively, combine individual checkpoints during prediction:
 
-```powershell
-python predict.py --image "path\to\eye.bmp" --checkpoints "models\best_mobilenet_v3_small.pt" "models\best_resnet18.pt" "models\best_efficientnet_b0.pt" --plot-output "results\prediction.png"
+```bash
+python predict.py --image "path\to\eye.png" --checkpoints "models\best_mobilenet_v3_small.pt" "models\best_resnet18.pt" "models\best_efficientnet_b0.pt" --plot-output "results\prediction.png"
 ```
 
 See available options:
 
-```powershell
+```bash
 python predict.py --help
 python model_comparison.py --help
 ```
@@ -115,7 +111,7 @@ python model_comparison.py --help
 
 Start the application from the project directory:
 
-```powershell
+```bash
 streamlit run app.py
 ```
 
