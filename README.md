@@ -135,3 +135,4 @@ The app provides controls for training individual models, training all models, c
 - `models/` — trained checkpoints.
 - `results/` — comparison metrics and visualizations.
 - `requirements.txt` — Python dependencies.
+- `dataset_labels.py` — generates image labels csv file.
